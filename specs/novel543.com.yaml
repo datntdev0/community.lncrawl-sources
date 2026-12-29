@@ -2,6 +2,14 @@ spec: 1
 base_url: https://www.novel543.com/
 language: zh
 
+search:
+  request: { get: "{origin}/search/{query|urlencode}" }
+  css: "ul.list li.media"
+  fields:
+    title: { css: "h3 a" }
+    url: { css: "h3 a", attr: href }
+    info: { css: ".author" }
+
 novel:
   title: { css: "h1.title" }
   cover: { css: "#detail .cover img", attr: src }
